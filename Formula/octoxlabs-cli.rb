@@ -6,6 +6,7 @@ class OctoxlabsCli < Formula
   url "https://files.pythonhosted.org/packages/d4/19/a044c59d691c751506cb5d771376a254244214ef4b29d8cf3358358d6867/octoxlabs_cli-1.0.0.tar.gz"
   sha256 "e4dc1f723a6d00b54c0f6632de422d9b5c18940784f75828dc24f37e3534d0b9"
   license "MIT"
+  revision 1
 
   depends_on "certifi"
   depends_on "pydantic"
