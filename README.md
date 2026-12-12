@@ -12,17 +12,15 @@
 brew install octoxlabs/tap/octoxlabs-cli
 ```
 
-Or add the tap once, then use the formulae's short names:
-
-```shell
-brew tap octoxlabs/tap
-brew install octoxlabs-cli
-```
+Use the formula's full name, `octoxlabs/tap/<formula>`. Homebrew 7 loads formulae only from taps it trusts: given the
+full name, `brew install` trusts that formula; given the short name, it refuses with
+`Refusing to load formula ... from untrusted tap octoxlabs/tap`. `brew trust --formula octoxlabs/tap/octoxlabs-cli`
+trusts the formula ahead of time.
 
 ## Upgrading
 
 ```shell
-brew update && brew upgrade octoxlabs-cli
+brew update && brew upgrade octoxlabs/tap/octoxlabs-cli
 ```
 
 `octoxlabs upgrade` runs the same commands. A formula follows each release of its tool on PyPI shortly after it is
