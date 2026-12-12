@@ -37,8 +37,9 @@ installing it through Homebrew here. Security issues go to security@octoxlabs.co
 ## Maintaining
 
 Each tool's release workflow opens a pull request here that moves its formula to the new version. The
-`brew test-bot` workflow builds and tests the formula on macOS (Apple silicon and Intel) and Linux, and keeps the
-bottles, the prebuilt packages, it built. Once it passes and the change has been reviewed, add the `pr-pull` label:
+`brew test-bot` workflow builds and tests the formula on macOS (Apple silicon) and Linux, and keeps the
+bottles, the prebuilt packages, it built. Intel Macs get no bottle: Homebrew builds the formula from source there,
+which takes a few minutes. Once it passes and the change has been reviewed, add the `pr-pull` label:
 the `brew pr-pull` workflow then attaches the bottles to a release of this repository and pushes the formula, with
 its bottle block, to `main`. Do not merge these pull requests with GitHub's merge button: the formula would have no
 bottles.

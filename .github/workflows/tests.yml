@@ -19,13 +19,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Bottles built on the oldest supported macOS serve the newer ones as well.
-        os: [macos-15-intel, macos-15]
+        # Bottles built on the oldest supported macOS serve the newer ones as well. Intel Macs, which Homebrew is
+        # phasing out, build the formula from source: brew style hangs on the Intel runners.
+        os: [macos-15]
         include:
           - os: ubuntu-latest
             container: ghcr.io/homebrew/brew:main
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container }}
+    timeout-minutes: 30
     permissions:
       actions: read
       checks: read
