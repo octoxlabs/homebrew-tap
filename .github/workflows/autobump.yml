@@ -68,7 +68,7 @@ jobs:
               continue
             fi
             gh pr edit "$pr" --repo "$GITHUB_REPOSITORY" --add-label pr-pull
-            for attempt in $(seq 1 60); do
+            for _ in $(seq 1 60); do
               [ "$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" != OPEN ] && break
               sleep 15
             done
