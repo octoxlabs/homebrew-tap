@@ -1,0 +1,82 @@
+# Opens a pull request for every formula whose package has a newer release, then publishes it once its tests pass.
+#
+# Homebrew takes a release only after its cooldown, a day after it is published (`brew bump` skips younger ones, and
+# resolving Python resources refuses them), so the tools' own release workflows cannot bump the formulae. This runs on
+# a schedule instead, as Homebrew's own autobump does, and picks up each release on the first run after the cooldown.
+name: autobump
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  autobump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # The environment holds the release bot's private key, and lends it only to runs on main.
+    environment: autobump
+    steps:
+      # A pull request or a label made with the App's token starts the tap's workflows; GITHUB_TOKEN's would not.
+      - name: Get a token for the tap
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+        with:
+          brew-gh-api-token: ${{ steps.app.outputs.token }}
+
+      # brew bump finds new versions with livecheck, skips those still in the cooldown and formulae that already have
+      # a pull request, and opens one for the rest; bump-formula-pr updates their Python resources too.
+      - name: Open pull requests for new versions
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          user_id="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
+          export HOMEBREW_GIT_NAME="${APP_SLUG}[bot]"
+          export HOMEBREW_GIT_EMAIL="${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          # Homebrew 7 loads formulae only from taps it trusts; this is ours.
+          brew trust "${GITHUB_REPOSITORY/homebrew-/}"
+          brew bump --open-pr --no-fork --formula --tap="${GITHUB_REPOSITORY/homebrew-/}"
+
+      # Publishing waits for the tests of each pull request the release bot has open. One whose tests fail stays open,
+      # and fails this run, until someone fixes it.
+      - name: Publish the pull requests once their tests pass
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          failed=0
+          for pr in $(gh pr list --repo "$GITHUB_REPOSITORY" --author "app/$APP_SLUG" --state open --json number --jq '.[].number'); do
+            until [ "$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json statusCheckRollup --jq '.statusCheckRollup | length')" -gt 0 ]; do
+              sleep 15
+            done
+            if ! gh pr checks "$pr" --repo "$GITHUB_REPOSITORY" --watch --fail-fast --interval 30; then
+              echo "::error::The tests of pull request #$pr failed; it stays open."
+              failed=1
+              continue
+            fi
+            gh pr edit "$pr" --repo "$GITHUB_REPOSITORY" --add-label pr-pull
+            for attempt in $(seq 1 60); do
+              [ "$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" != OPEN ] && break
+              sleep 15
+            done
+            if [ "$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" = OPEN ]; then
+              echo "::error::Pull request #$pr was labelled pr-pull, but the publish workflow did not close it."
+              failed=1
+            else
+              echo "Published pull request #$pr."
+            fi
+          done
+          exit "$failed"
