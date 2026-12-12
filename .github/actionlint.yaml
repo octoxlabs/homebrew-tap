@@ -1,0 +1,6 @@
+# brew style checks this tap's workflows with actionlint under this configuration instead of Homebrew's own.
+self-hosted-runner:
+  labels: []
+# The configuration variables the workflows may read, as set in this repository.
+config-variables:
+  - RELEASE_BOT_CLIENT_ID
