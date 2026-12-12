@@ -3,10 +3,9 @@ class OctoxlabsCli < Formula
 
   desc "Command-line interface for the Octoxlabs platform"
   homepage "https://github.com/octoxlabs/octoxlabs-cli"
-  url "https://files.pythonhosted.org/packages/d4/19/a044c59d691c751506cb5d771376a254244214ef4b29d8cf3358358d6867/octoxlabs_cli-1.0.0.tar.gz"
-  sha256 "e4dc1f723a6d00b54c0f6632de422d9b5c18940784f75828dc24f37e3534d0b9"
+  url "https://files.pythonhosted.org/packages/0b/49/abb82fea14db77a113c55fb14dfd458620c0a260295c73c1bca812aa5c24/octoxlabs_cli-1.0.1.tar.gz"
+  sha256 "b0a3129029fb0d32804e318fed4d462dda9e3cab83a8860386a451f70d7e933d"
   license "MIT"
-  revision 1
 
   bottle do
     root_url "https://github.com/octoxlabs/homebrew-tap/releases/download/octoxlabs-cli-1.0.0_1"
