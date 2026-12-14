@@ -61,7 +61,9 @@ jobs:
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
         run: |
           failed=0
-          for pr in $(gh pr list --repo "$GITHUB_REPOSITORY" --author "app/$APP_SLUG" --state open --json number --jq '.[].number'); do
+          # --author goes through GitHub's search, which can miss a pull request opened seconds earlier; filter here.
+          for pr in $(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json number,author \
+              --jq ".[] | select(.author.login == \"app/${APP_SLUG}\") | .number"); do
             until [ "$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json statusCheckRollup --jq '.statusCheckRollup | length')" -gt 0 ]; do
               sleep 15
             done
