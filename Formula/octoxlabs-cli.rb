@@ -3,8 +3,8 @@ class OctoxlabsCli < Formula
 
   desc "Command-line interface for the Octoxlabs platform"
   homepage "https://github.com/octoxlabs/octoxlabs-cli"
-  url "https://files.pythonhosted.org/packages/0b/49/abb82fea14db77a113c55fb14dfd458620c0a260295c73c1bca812aa5c24/octoxlabs_cli-1.0.1.tar.gz"
-  sha256 "b0a3129029fb0d32804e318fed4d462dda9e3cab83a8860386a451f70d7e933d"
+  url "https://files.pythonhosted.org/packages/c2/13/bbd6ff401de9f24ac4d90e5f6bfed8f6c56aa93a088543dd711eccf1c428/octoxlabs_cli-1.0.2.tar.gz"
+  sha256 "762f7dbf06c6d5a10b35574b1fd601499d8f33a87734a07b73437aa980e4e17a"
   license "MIT"
 
   bottle do
@@ -45,8 +45,8 @@ class OctoxlabsCli < Formula
   end
 
   resource "octoxlabs" do
-    url "https://files.pythonhosted.org/packages/47/4b/964fc03eed576e723231a7288dcfb2486576fbb4edc496d775b711f28b6c/octoxlabs-1.0.0.tar.gz"
-    sha256 "672516a5e5c0726e3929afd9fcaba3c4f0a14b3233c65c59bc84073a72b22463"
+    url "https://files.pythonhosted.org/packages/ed/da/dc0eb9d99b84dbb4d3997ff57733f16490df27fd388fce94251a41898390/octoxlabs-1.1.0.tar.gz"
+    sha256 "22a2683622cf91705d2d21bc3f6a6a057716db44b7684a8ce89fd52a3c8d8f9f"
   end
 
   resource "packaging" do
