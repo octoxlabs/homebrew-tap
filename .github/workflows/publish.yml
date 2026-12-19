@@ -27,12 +27,12 @@ jobs:
       pull-requests: write
     steps:
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # main
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up git
-        uses: Homebrew/actions/git-user-config@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+        uses: Homebrew/actions/git-user-config@0b16b605ebbe8881267b416ec353d8c56db035f2 # main
 
       # A pull_request run checks out the pull request's merge commit, and brew pr-pull starts from GITHUB_SHA,
       # which is that commit. It must start from main instead: it applies the pull request's commits there, and
@@ -49,7 +49,7 @@ jobs:
         run: GITHUB_SHA="$(git rev-parse main)" brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
 
       - name: Push commits
-        uses: Homebrew/actions/git-try-push@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+        uses: Homebrew/actions/git-try-push@0b16b605ebbe8881267b416ec353d8c56db035f2 # main
         with:
           branch: main
 
