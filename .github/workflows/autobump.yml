@@ -26,7 +26,7 @@ jobs:
       # A pull request or a label made with the App's token starts the tap's workflows; GITHUB_TOKEN's would not.
       - name: Get a token for the tap
         id: app
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
@@ -34,7 +34,7 @@ jobs:
       # brew bump reads formulae from taps rather than from the API, so the dependencies the formula names,
       # python@3.14 among them, come from a shallow clone of homebrew/core.
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
         with:
           core: shallow
           brew-gh-api-token: ${{ steps.app.outputs.token }}
