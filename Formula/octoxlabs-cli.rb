@@ -8,9 +8,9 @@ class OctoxlabsCli < Formula
   license "MIT"
 
   bottle do
-    root_url "https://github.com/octoxlabs/homebrew-tap/releases/download/octoxlabs-cli-1.0.2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "5734600da86dcb2a4601f76f515179ff75e87483325c6e6536691ce2d5805b08"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "1589fe68d856825b554cc0979d425e4043377990fc16b82d8fdb8ddcf9081ff4"
+    root_url "https://github.com/octoxlabs/homebrew-tap/releases/download/octoxlabs-cli-1.2.0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0263cfb791b55caea057a4fddcaa6144bc0784b9629555e053d43f9847251cbd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "f562c1b56017e58e2ebd37b3786f7156b10f75cb36dd956e74405a050098a6cb"
   end
 
   depends_on "certifi"
