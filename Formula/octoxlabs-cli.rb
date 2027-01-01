@@ -3,8 +3,8 @@ class OctoxlabsCli < Formula
 
   desc "Command-line interface for the Octoxlabs platform"
   homepage "https://github.com/octoxlabs/octoxlabs-cli"
-  url "https://files.pythonhosted.org/packages/c2/13/bbd6ff401de9f24ac4d90e5f6bfed8f6c56aa93a088543dd711eccf1c428/octoxlabs_cli-1.0.2.tar.gz"
-  sha256 "762f7dbf06c6d5a10b35574b1fd601499d8f33a87734a07b73437aa980e4e17a"
+  url "https://files.pythonhosted.org/packages/d4/99/4c81fddbf911b57daeece7d0699666ab821ff6342ae6fb572b279c8995e8/octoxlabs_cli-1.2.0.tar.gz"
+  sha256 "a1f6af5e2d4bda17093b0d459125190432fb87cdace9cb5559da4574fc037c9a"
   license "MIT"
 
   bottle do
@@ -35,8 +35,8 @@ class OctoxlabsCli < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -45,8 +45,8 @@ class OctoxlabsCli < Formula
   end
 
   resource "octoxlabs" do
-    url "https://files.pythonhosted.org/packages/ed/da/dc0eb9d99b84dbb4d3997ff57733f16490df27fd388fce94251a41898390/octoxlabs-1.1.0.tar.gz"
-    sha256 "22a2683622cf91705d2d21bc3f6a6a057716db44b7684a8ce89fd52a3c8d8f9f"
+    url "https://files.pythonhosted.org/packages/bf/82/8626e8bdf951757fc329c28700ca8643e3f1c0673fd5872381c50a6ba10d/octoxlabs-1.3.0.tar.gz"
+    sha256 "2ec093ab05e7fa5e1b10ba18aa17f2d3941a294e75661721bbf1f4cfa7780faf"
   end
 
   resource "packaging" do
@@ -55,8 +55,8 @@ class OctoxlabsCli < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "requests" do
@@ -75,13 +75,13 @@ class OctoxlabsCli < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
-    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
+    url "https://files.pythonhosted.org/packages/0e/4e/d076a521b10ef43deaaeb1ad9a8e43e426bfe5d1afe7d9034d2803ee647d/typer-0.35.0.tar.gz"
+    sha256 "05d30e1894cb77b5df7f29c62daa427e9135d4e926e836eac1a50fca8cb915d1"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   allow_network_access! :build
